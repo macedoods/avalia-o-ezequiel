@@ -142,4 +142,71 @@ h2{
     align-items: center;
     border-radius: 10px;
 }
-#nome-jogador
+#nome-jogador{
+    color: #4ADE80;
+    font-weight: bold;
+    user-select: none;    
+}
+#timer{
+    color: #FBBF24;
+    font-weight: bold;
+    user-select: none;
+}
+#pares-cartas{
+    color: #93C5FD;
+    font-weight: bold;
+    user-select: none;
+}
+#cartas {
+    display: grid;
+    grid-template-columns: repeat(5, 100px);
+    gap: 20px;
+    justify-content: center;
+}
+.card {
+    background-color: #1e293b;
+    border: 2px solid #5b12d5;
+    border-radius: 0.75rem;
+    color: white;
+    text-align: center;
+    min-width: 110px;
+    max-width: 150px;
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    perspective: 1000px; cursor: pointer;
+}
+.card:hover {
+    transform: scale(1.1);
+    transition: transform 0.15s ease-in-out;
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    user-select: none;
+}
+.card-virada {
+    background-image: url('https://www.freeiconspng.com/thumbs/pokeball-png/pokeball-pokemon-ball-png-images-4.png');
+    background-size: cover;
+    background-position: center;
+}
+.card-virada img,  
+.card-virada h3 {
+    visibility: hidden;
+}
+.hidden { display: none !important; }
+.card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; }
+.card.card-virada .card-inner { transform: rotateY(180deg); }
+
+/* Virada */
+.card.card-virada .card-inner { transform: rotateY(180deg); }
+.card-frente, .card-verso { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
+.card-frente { transform: rotateY(180deg); }
+.card.card-acertada { pointer-events: none; opacity: 0.8; border-color: var(--emerald-600); }
+
+#iconeTelaFinal img {
+    width: 100px;
+    height: 100px;
+}
