@@ -18,6 +18,7 @@ function formatarTempo(s) {
     const sec = (s % 60).toString().padStart(2, '0');
     return `${min}:${sec}`;
 }
+
 async function buscarPokemonsAleatorios(quantidade) {
     const ids = new Set();
     while (ids.size < quantidade) {
@@ -38,6 +39,7 @@ async function buscarPokemonsAleatorios(quantidade) {
     }
     return pokemons;
 }
+
 function renderizarCartas(pokemons) {
     const areaResultado = document.getElementById('cartas');
     areaResultado.innerHTML = '';
@@ -108,3 +110,97 @@ function renderizarCartas(pokemons) {
         }
     });
 }
+
+document.getElementById('botaoIniciar').addEventListener('click', async () => {
+    const inputNome = document.getElementById('nome');
+    if (!inputNome.value.trim()) return;
+
+    nomeJogador = inputNome.value.trim();
+    
+
+    const elementoNome = document.getElementById('nomeJogador');
+    if (elementoNome) elementoNome.textContent = nomeJogador;
+    
+    telaInicial.classList.add('hidden');
+    telaJogo.classList.remove('hidden');
+    topoJogo.classList.remove('hidden');
+
+    timer = setInterval(() => {
+        tempoDecorrido++;
+        document.getElementById('cronometro').textContent = formatarTempo(tempoDecorrido);
+    }, 1000);
+
+    const pokemons = await buscarPokemonsAleatorios(totalPares);
+    renderizarCartas(pokemons);
+});
+
+document.getElementById('cartas').addEventListener('click', (x) => {
+    const clickedCard = x.target.closest('.card');
+    
+    if (bloqueado || !clickedCard || clickedCard.classList.contains('card-acertada') || !clickedCard.classList.contains('card-virada')) {
+        return;
+    }
+
+    clickedCard.classList.remove('card-virada');
+
+    if (carta1 === null) {
+        carta1 = clickedCard;
+    } else {
+        carta2 = clickedCard;
+        bloqueado = true;
+
+        if (carta1.dataset.key === carta2.dataset.key) {
+            carta1.classList.add('card-acertada');
+            carta2.classList.add('card-acertada');
+            paresEncontrados++;
+            document.getElementById('pares').textContent = `${paresEncontrados} / ${totalPares} Pares`;
+            carta1 = null;
+            carta2 = null;
+            bloqueado = false;
+            verificarVitoria();
+        } else {
+            setTimeout(() => {
+                carta1.classList.add('card-virada');
+                carta2.classList.add('card-virada');
+                carta1 = null;
+                carta2 = null;
+                bloqueado = false;
+            }, 1000);
+        }
+    }
+});
+
+function verificarVitoria() {
+    if (paresEncontrados === totalPares) {
+        clearInterval(timer);
+        const pontuacao = Math.max(0, Math.floor(5000 - (tempoDecorrido * 10)));
+        
+        const elementoPontos = document.getElementById('pontuacaoFinal');
+        if (elementoPontos) elementoPontos.textContent = `Pontuação: ${pontuacao}`;
+
+        telaJogo.classList.add('hidden');
+        topoJogo.classList.add('hidden');
+        telaFinal.classList.remove('hidden');
+    }
+}
+
+document.getElementById('botaoReiniciar').addEventListener('click', () => {
+    
+    telaFinal.classList.add('hidden');
+    telaInicial.classList.remove('hidden');
+    telaJogo.classList.add('hidden');
+    topoJogo.classList.add('hidden');
+    
+    if (timer) clearInterval(timer);
+    timer = null;
+    tempoDecorrido = 0;
+    paresEncontrados = 0;
+    nomeJogador = '';
+    carta1 = null;
+    carta2 = null;
+    bloqueado = false;
+
+    document.getElementById('cronometro').textContent = "00:00";
+    document.getElementById('pares').textContent = `0 / ${totalPares} Pares`;
+    document.getElementById('nome').value = '';
+});
