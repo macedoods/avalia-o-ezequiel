@@ -1,0 +1,145 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1a2b52;
+}
+/* Tela-Inicio */
+#tela-Inicio{
+    background-color: #0F172A;
+    border: #0F172A solid 2px;
+    border-radius: 15px;
+    width: 350px;
+    height: 450px;
+}
+#icone-Titulo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50%;
+    flex-direction: column;
+}
+#icone-Titulo img{
+    height: 100px;
+    width: 100px;
+}
+/* Tela-Final */
+#tela-final{
+    background-color: #0F172A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: #0F172A solid 2px;
+    border-radius: 15px;
+    width: 350px;
+    height: 450px;
+}
+#img-tela-final{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50%;
+    flex-direction: column;
+}
+#img-tela-final img{
+    height: 100px;
+    width: 100px;
+}
+#Tela-resultado{
+    color: #FBBF2B;
+    margin-top: 25px;
+    font-family: 'Pokemon Solid', sans-serif;
+}
+#jogo-Memoria{
+    margin-top: 25px;
+    color: #737C8C;
+    font-size: 20px;
+}
+h2{
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    bottom: 10px;
+}
+#css-Formulario{
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: auto;
+    margin-top: 45px;    
+}
+#formulario{
+    min-width: 85%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: auto;
+}
+#formulario label{
+    color: #4d5a72;
+}
+#formulario input{
+        height: 40px;
+    border-radius: 8px;
+    border: 2px solid #334155;
+    background: #1E293B;
+    color: white;
+    padding: 10px;
+}
+#botao-iniciar{
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #10B981;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 7px;
+}
+#botao-reiniciar{
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #10B981;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 7px;
+    width: 200px;
+    margin-top: 30px;
+}
+#tela-Jogo{
+    background-color: #0F172A;
+    width: 1200px;
+    min-height: 600px;
+    border-radius: 15px;
+    padding: 20px;    
+}
+#topo-Jogo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px;
+    background-color: #1E293B;
+    border-radius: 10px;
+}
+.resultado-api {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+#nome-jogador

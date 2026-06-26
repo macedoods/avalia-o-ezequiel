@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.cdnfonts.com/css/pokemon-solid" rel="stylesheet">
+</head>
+
+<body>
+    <div id="tela-Inicio">
+        <div id="icone-Titulo">
+            <img src="https://st2.depositphotos.com/1116329/11882/v/950/depositphotos_118824632-stock-illustration-samara-russia-august-4-2016.jpg" alt="">
+            <h2 id="Titulo-Pokemon">POKÉMON</h2>
+            <h2 id="jogo-Memoria">Jogo Da Memória</h2>
+        </div>
+
+        <div id="formulario">
+            <form id="css-Formulario" action="" method="post">
+                <label for="nome">Digite seu nome:</label>
+
+                <input type="text" id="nome" placeholder="exemplo: Ash Kacthum" required>
+                <button id="botao-iniciar" type="button">
+                    Começar sua aventura!
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tela-Do-Game -->
+     <div id="tela-Jogo" class="hidden">
+        <div id="topo-Jogo" class="hidden">
+            <div id="nome-jogador">
+            </div>
+            
+            <div id="timer">
+                00:00
+            </div>
+            <div id="pares-cartas">
+                0 / 10 Pares
+            </div>
+        </div>
+        
+        <div id="cartas" class="resultado-api"></div>
+    </div>
+
+    <!-- Tela-Final -->
+     <div id="tela-final" class="hidden">
+        <div id="img-tela-final">
+            <img src="https://uploads.jovemnerd.com.br/wp-content/uploads/2022/11/pokemon_ash_ketchum_torneio_participacoes2__gx0q8r1.jpg" alt="">
+        </div>
+        <h2 id="Tela-resultado">Você concluiu sua jornada, obrigado por participar!</h2>
+        <form action="">
+            <button type="button" id="botao-reiniciar" onclick=reiniciarJogo()>Reiniciar Jogo</button>
+        </form>
+        <p id="pontos"></p>
+     </div>
+     <script src="script.js"></script>
+</body>
+</html>
